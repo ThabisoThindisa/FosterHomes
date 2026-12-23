@@ -17,7 +17,12 @@ Step 1: Download XAMPP
 3. Download the XAMPP version compatible with your operating system.
 4. Run the downloaded installer.
 5. Follow the installation instructions.
-- install Node.js
+   
+- Download Node.js
+1. Open your web browser.
+2. Visit the official Node.js website: Download Node.js.
+3. Download the LTS (Long-Term Support) version.
+4. Run the downloaded installer.
 
 `Server side`
 1. Open the server file and install npm 
