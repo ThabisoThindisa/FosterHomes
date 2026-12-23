@@ -11,7 +11,7 @@ React + Express + MySQL authentication for the `adoption_portal` database.
 ## Setup
 
 1. install database Portal (MyPhpAdmin) that uses Mysql
-2. The tables will be Upload
+2. install Node.js
 
 `Server side`
 1. Open the server file and install npm 
