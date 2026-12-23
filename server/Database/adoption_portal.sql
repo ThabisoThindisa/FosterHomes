@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 23, 2026 at 12:03 PM
+-- Generation Time: Dec 23, 2026 at 12:16 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.1.25
 
@@ -184,6 +184,22 @@ CREATE TABLE `fosterhomes` (
   `fh_status` enum('pending','approved','rejected','inactive') NOT NULL DEFAULT 'pending',
   `fh_created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `fosterhomes`
+--
+
+INSERT INTO `fosterhomes` (`foster_home_id`, `user_id`, `fh_name`, `fh_address`, `fh_contact_number`, `fh_email`, `fh_capacity`, `fh_available_spaces`, `fh_status`, `fh_created_at`) VALUES
+(11, 23, 'Hope Haven Foster Care Centre', '12 Nelson Mandela Drive, Polokwane, Limpopo', '0152914567', 'info@hopehaven.co.za', 20, 8, 'approved', '2026-10-10 09:30:00'),
+(12, 24, 'Sunrise Children\'s Home', '45 Commissioner Street, Johannesburg, Gauteng', '0114567890', 'admin@sunrisehome.co.za', 30, 12, 'approved', '2026-10-15 10:15:00'),
+(13, 25, 'Little Angels Foster Home', '18 Thabo Mbeki Street, Pretoria, Gauteng', '0123456789', 'info@littleangels.co.za', 15, 5, 'approved', '2026-10-20 11:00:00'),
+(14, 26, 'Safe Haven Children\'s Centre', '76 Church Street, Nelspruit, Mpumalanga', '0137524680', 'contact@safehaven.co.za', 25, 0, 'approved', '2026-11-02 08:45:00'),
+(15, 27, 'Bright Futures Foster Home', '33 Market Street, Mookgophong, Limpopo', '0147432567', 'info@brightfutures.co.za', 18, 7, 'pending', '2026-11-10 14:20:00'),
+(16, 23, 'New Beginnings Children\'s Home', '21 Main Road, Rustenburg, North West', '0145678901', 'admin@newbeginnings.co.za', 22, 10, 'approved', '2026-11-15 09:00:00'),
+(17, 24, 'Rainbow House Foster Centre', '9 Oxford Road, East London, Eastern Cape', '0437890123', 'info@rainbowhouse.co.za', 12, 4, 'rejected', '2026-11-20 12:30:00'),
+(18, 25, 'Caring Hearts Children\'s Home', '54 Voortrekker Road, Kimberley, Northern Cape', '0534567890', 'contact@caringhearts.co.za', 16, 6, 'approved', '2026-12-01 10:00:00'),
+(19, 26, 'Peaceful Place Foster Home', '87 Marine Drive, Durban, KwaZulu-Natal', '0315678901', 'admin@peacefulplace.co.za', 20, 0, 'inactive', '2026-12-05 13:15:00'),
+(20, 27, 'Growing Together Foster Centre', '14 Church Street, Bloemfontein, Free State', '0512345678', 'info@growingtogether.co.za', 28, 15, 'approved', '2026-12-10 08:30:00');
 
 -- --------------------------------------------------------
 
@@ -480,7 +496,7 @@ ALTER TABLE `enquiries`
 -- AUTO_INCREMENT for table `fosterhomes`
 --
 ALTER TABLE `fosterhomes`
-  MODIFY `foster_home_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `foster_home_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT for table `gallery`
