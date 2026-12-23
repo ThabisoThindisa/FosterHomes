@@ -10,7 +10,14 @@ React + Express + MySQL authentication for the `adoption_portal` database.
 
 ## Setup
 
-- install database Portal (MyPhpAdmin) that uses Mysql
+1. install database Portal (MyPhpAdmin) that uses Mysql
+- Database Installation Guide (MySQL & phpMyAdmin)
+Step 1: Download XAMPP
+1. Open your web browser.
+2. Visit the official Apache Friends website: Download XAMPP.
+3. Download the XAMPP version compatible with your operating system.
+4. Run the downloaded installer.
+5. Follow the installation instructions.
 - install Node.js
 
 `Server side`
