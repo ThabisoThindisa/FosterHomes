@@ -8,9 +8,9 @@ The goal is to make adoption services more accessible, transparent, and efficien
 
 ## Problem Statement
 
-South Africa continues to face challenges in providing vulnerable and orphaned children with stable family environments and adequate support systems. Children without permanent family care may spend extended periods in foster care or child and youth care facilities, particularly in densely populated urban areas such as Johannesburg and Cape Town.
+South Africa continues to encounter difficulties in providing vulnerable and orphaned children with stable family situations and suitable support networks. Children who do not have permanent family care may spend long amounts of time in foster care or child and adolescent care institutions, especially in densely crowded cities like Johannesburg and Cape Town.
 
-One of the challenges is the limited accessibility and visibility of adoption-related information and services. Relying heavily on traditional communication methods, referrals, and word-of-mouth can make it difficult for prospective adoptive parents to discover available adoption services and understand the adoption process.
+One of the issues is the low availability and visibility of adoption-related information and services. The reliance on traditional communication techniques, referrals, and word-of-mouth might make it difficult for prospective adoptive parents to find available adoption services and comprehend the adoption process.
 
 Furthermore, children who remain in alternative care until they reach adulthood may face additional challenges when transitioning out of the child protection system at the age of 18.
 
