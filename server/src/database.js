@@ -65,6 +65,41 @@ export async function initializeDatabase() {
       }
     }
 
+    const insertStatements = [...schema.matchAll(/INSERT INTO\s+`([^`]+)`[\s\S]*?;/gi)];
+    if (insertStatements.length > 0) {
+      const connection = await pool.getConnection();
+      try {
+        const emptyTables = new Set();
+        for (const [, tableName] of insertStatements) {
+          if (emptyTables.has(tableName)) {
+            continue;
+          }
+
+          const [rows] = await connection.query(
+            'SELECT COUNT(*) AS rowCount FROM `' + tableName.replace(/`/g, '``') + '`'
+          );
+          if (rows[0].rowCount === 0) {
+            emptyTables.add(tableName);
+          }
+        }
+
+        if (emptyTables.size > 0) {
+          await connection.query('SET FOREIGN_KEY_CHECKS = 0');
+          try {
+            for (const [statement, tableName] of insertStatements) {
+              if (emptyTables.has(tableName)) {
+                await connection.query(statement);
+              }
+            }
+          } finally {
+            await connection.query('SET FOREIGN_KEY_CHECKS = 1');
+          }
+        }
+      } finally {
+        connection.release();
+      }
+    }
+
     return pool;
   } catch (error) {
     await pool.end();
