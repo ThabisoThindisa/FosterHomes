@@ -1,15 +1,9 @@
--- Create and select the FosterHomes adoption portal database
-CREATE DATABASE IF NOT EXISTS `adoption_portal`
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_general_ci;
-USE `adoption_portal`;
-
 -- phpMyAdmin SQL Dump
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 13, 2026 at 10:39 PM
+-- Generation Time: Dec 23, 2026 at 10:24 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.1.25
 
@@ -43,17 +37,6 @@ CREATE TABLE `adoption_applications` (
   `status` enum('submitted','under_review','assessment','approved','matched','completed','rejected','withdrawn') NOT NULL DEFAULT 'submitted',
   `notes` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `adoption_applications`
---
-
-INSERT INTO `adoption_applications` (`application_id`, `applicant_id`, `social_worker_id`, `program_id`, `foster_home_id`, `application_date`, `status`, `notes`) VALUES
-(2, 8, 1, 1, 5, '2026-10-27 00:00:00', 'completed', 'Nothing'),
-(3, 8, 1, 1, 3, '2026-10-15 00:00:00', 'submitted', 'June'),
-(4, 8, 2, 1, 9, '2026-10-13 00:00:00', 'submitted', 'During holidays'),
-(5, 8, 2, 1, 4, '2026-10-31 00:00:00', 'submitted', 'Thabiso'),
-(6, 8, 1, 1, 9, '2026-11-11 00:00:00', 'submitted', 'November');
 
 -- --------------------------------------------------------
 
@@ -90,9 +73,12 @@ CREATE TABLE `adoption_programs` (
 --
 
 INSERT INTO `adoption_programs` (`program_id`, `ad_name`, `ad_description`, `ad_eligibility_requirements`, `ad_is_active`, `ad_created_at`) VALUES
-(1, 'Domestic Adoption Programme', 'A programme supporting eligible individuals and families through the domestic adoption process.', 'Applicants must meet the applicable legal, social and financial requirements and complete the required assessment process.', 1, '2026-09-20 14:44:21'),
-(29, 'Family Reunification Support Programme', 'Supports assessments and services aimed at safely reuniting children with their birth families when appropriate and in the child\'\'s best interests.', 'Families must participate in relevant assessments and follow the applicable child-protection process.', 1, '2026-10-12 15:36:47'),
-(30, 'Sibling Adoption Programme', 'Encourages the placement of siblings together where appropriate, helping children maintain important family relationships.', 'Applicants must be assessed for their ability to accommodate and support the needs of siblings.', 1, '2026-10-12 15:37:25');
+(31, 'Infant Adoption Program', 'A program designed to connect eligible adoptive parents with infants who need a safe, loving and permanent family environment.', 'Applicants must be at least 18 years old, financially stable, emotionally prepared, and willing to undergo a social worker assessment and home study.', 1, '2026-12-23 10:28:55'),
+(32, 'Child Adoption Program', 'Supports the adoption of children who are in need of permanent family care, stability, protection and emotional support.', 'Applicants must complete the adoption application process, background checks, interviews and home assessments.', 1, '2026-12-23 10:28:55'),
+(33, 'Special Needs Adoption Program', 'Provides opportunities for children with special needs to find supportive families who can meet their individual care requirements.', 'Applicants must demonstrate the ability and willingness to provide appropriate medical, emotional and developmental support.', 1, '2026-12-23 10:28:55'),
+(34, 'Sibling Group Adoption Program', 'Encourages the adoption of siblings together to preserve family relationships and maintain important emotional bonds.', 'Applicants must demonstrate sufficient living space, financial stability and the ability to care for multiple children.', 1, '2026-12-23 10:28:55'),
+(35, 'Older Child Adoption Program', 'Helps older children and teenagers find permanent, supportive homes where they can develop meaningful family relationships.', 'Applicants must demonstrate patience, emotional readiness and the ability to support the developmental needs of older children.', 1, '2026-12-23 10:28:55'),
+(36, 'Emergency Placement Support Program', 'Provides temporary care and support for children who require immediate protection while long-term care arrangements are assessed.', 'Applicants must meet foster care approval requirements and complete relevant background checks and social worker assessments.', 0, '2026-12-23 10:28:55');
 
 -- --------------------------------------------------------
 
@@ -114,8 +100,11 @@ CREATE TABLE `applicants` (
 --
 
 INSERT INTO `applicants` (`applicant_id`, `user_id`, `s_marital_status`, `s_occupation`, `s_address`, `s_adoption_preferences`) VALUES
-(8, 19, 'Single', 'Software engineer', 'Mokopane', ''),
-(12, 20, NULL, NULL, NULL, NULL);
+(13, 23, NULL, NULL, NULL, NULL),
+(14, 24, NULL, NULL, NULL, NULL),
+(15, 25, NULL, NULL, NULL, NULL),
+(16, 26, NULL, NULL, NULL, NULL),
+(17, 27, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -154,8 +143,11 @@ CREATE TABLE `children` (
 --
 
 INSERT INTO `children` (`child_id`, `c_reference_code`, `c_Fullname`, `c_date_of_birth`, `c_gender`, `status`, `special_needs`, `created_at`) VALUES
-(1, 'A33', 'Thabiso', '2025-12-16', 'Male', 'in_care', 'yes', '2026-10-06 21:07:26'),
-(2, 'B33', 'love', '2026-10-01', 'Male', 'in_care', 'no', '2026-10-06 21:45:25');
+(3, 'CHD-2026-001', 'Lerato Mokoena', '2018-05-14', 'Female', 'in_care', 'No special needs reported', '2026-12-23 10:37:56'),
+(4, 'CHD-2026-002', 'Kagiso Nkosi', '2016-09-22', 'Male', 'eligible_for_adoption', 'Requires additional educational support', '2026-12-23 10:37:56'),
+(5, 'CHD-2026-003', 'Amogelang Dlamini', '2020-02-11', 'Female', 'in_care', 'Requires regular medical monitoring', '2026-12-23 10:37:56'),
+(6, 'CHD-2026-004', 'Thabo Molefe', '2015-11-30', 'Male', 'matched', NULL, '2026-12-23 10:37:56'),
+(7, 'CHD-2026-005', 'Naledi Khumalo', '2019-07-08', 'Female', 'reunified', NULL, '2026-12-23 10:37:56');
 
 -- --------------------------------------------------------
 
@@ -173,14 +165,6 @@ CREATE TABLE `enquiries` (
   `status` enum('new','in_progress','resolved') NOT NULL DEFAULT 'new',
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `enquiries`
---
-
-INSERT INTO `enquiries` (`enquiry_id`, `full_name`, `email`, `phone`, `subject`, `message`, `status`, `created_at`) VALUES
-(1, 'Love', 'test@gmail.com', '0766547791', 'test 1', 'test 1', 'new', '2026-10-07 18:52:51'),
-(2, 'Thabiso Thindisa', 'thabiso@hapcal.com', NULL, 'How to find teders', 'First go to the government tender called eTenders', 'new', '2026-10-13 09:09:15');
 
 -- --------------------------------------------------------
 
@@ -201,22 +185,6 @@ CREATE TABLE `fosterhomes` (
   `fh_created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `fosterhomes`
---
-
-INSERT INTO `fosterhomes` (`foster_home_id`, `user_id`, `fh_name`, `fh_address`, `fh_contact_number`, `fh_email`, `fh_capacity`, `fh_available_spaces`, `fh_status`, `fh_created_at`) VALUES
-(1, 12, 'Hope Foster Home', 'Pretoria, Gauteng', '0712345678', 'hope@example.com', 5, 3, 'approved', '2026-09-29 17:48:56'),
-(2, 13, 'Sunshine Care Home', 'Johannesburg, Gauteng', '0723456789', 'sunshine@example.com', 8, 4, 'approved', '2026-09-29 17:48:56'),
-(3, 15, 'Little Angels Foster Home', 'Polokwane, Limpopo', '0734567890', 'angels@example.com', 6, 2, 'pending', '2026-09-29 17:48:56'),
-(4, 12, 'New Beginnings Home', 'Centurion, Gauteng', '0745678901', 'beginnings@example.com', 4, 1, 'approved', '2026-09-29 17:48:56'),
-(5, 13, 'Bright Future Foster Home', 'Mbombela, Mpumalanga', '0756789012', 'brightfuture@example.com', 10, 6, 'approved', '2026-09-29 17:48:56'),
-(6, 15, 'Safe Haven Foster Home', 'Rustenburg, North West', '0767890123', 'safehaven@example.com', 7, 3, 'pending', '2026-09-29 17:48:56'),
-(7, 12, 'Rainbow Foster Home', 'Tzaneen, Limpopo', '0789012345', 'rainbow@example.com', 5, 0, 'inactive', '2026-09-29 17:48:56'),
-(8, 13, 'Peaceful Hearts Home', 'Bloemfontein, Free State', '0790123456', 'peaceful@example.com', 9, 5, 'approved', '2026-09-29 17:48:56'),
-(9, 15, 'Caring Hands Foster Home', 'Kimberley, Northern Cape', '0801234567', 'caringhands@example.com', 6, 2, 'rejected', '2026-09-29 17:48:56'),
-(10, 12, 'Golden Hope Foster Home', 'Durban, KwaZulu-Natal', '0812345678', 'goldenhope@example.com', 8, 3, 'approved', '2026-09-29 17:48:56');
-
 -- --------------------------------------------------------
 
 --
@@ -235,10 +203,7 @@ CREATE TABLE `gallery` (
 --
 
 INSERT INTO `gallery` (`id`, `image_data`, `image_type`, `alt_text`) VALUES
-(1, 0x2f75706c6f6164732f64656637623631392d313961322d343765332d393138622d3263396630323165316130652e6a7067, 'image/jpeg', 'aaaa'),
-(2, 0x2f75706c6f6164732f37333361303330622d363238372d343139382d386565302d3535613936343761336265622e6a7067, 'image/jpeg', 'eee'),
-(3, 0x2f75706c6f6164732f39393830613063362d653839362d343166342d623264392d3463346562393336346564342e6a7067, 'image/jpeg', 'birthday'),
-(4, 0x2f75706c6f6164732f38623162396335302d383433632d343832642d393033362d6637623238303162623037342e6a7067, 'image/jpeg', 'huging');
+(5, 0x2f75706c6f6164732f64356539386239332d363930382d343832312d623762662d3061383730656661343133662e6a706567, 'image/jpeg', 'Admin');
 
 -- --------------------------------------------------------
 
@@ -272,14 +237,6 @@ CREATE TABLE `ourstories` (
   `is_published` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `ourstories`
---
-
-INSERT INTO `ourstories` (`Story_id`, `title`, `content`, `author_id`, `published_at`, `is_published`) VALUES
-(4, 'Supporting Children Through Transition', 'Children going through the adoption process may experience a range of emotions. Families can help by providing reassurance, consistency, patience, and age-appropriate communication throughout the transition.', 4, '2026-04-18 11:00:00', 1),
-(6, 'New Adoption Support Resources', 'Our adoption support resources have been expanded to provide applicants and families with additional information about preparing for adoption and supporting children before and after placement.', 4, '2026-06-12 13:00:00', 1);
-
 -- --------------------------------------------------------
 
 --
@@ -294,6 +251,20 @@ CREATE TABLE `services` (
   `s_contact_phone` varchar(20) DEFAULT NULL,
   `s_created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `services`
+--
+
+INSERT INTO `services` (`service_id`, `s_service_name`, `s_description`, `s_contact_email`, `s_contact_phone`, `s_created_at`) VALUES
+(1, 'Adoption Services', 'Provides guidance and support to individuals and families interested in adopting children. Our team assists with applications, assessments and the adoption process.', 'adoption@fosterhomes.co.za', '0111234567', '2026-12-23 10:30:39'),
+(2, 'Foster Care Services', 'Connects children in need of temporary care with approved foster parents who can provide safe, supportive and nurturing home environments.', 'fostercare@fosterhomes.co.za', '0111234568', '2026-12-23 10:30:39'),
+(3, 'Social Work Services', 'Provides professional social work support, child welfare assessments, family counselling and assistance with child protection matters.', 'socialwork@fosterhomes.co.za', '0111234569', '2026-12-23 10:30:39'),
+(4, 'Child Protection Services', 'Supports the protection and well-being of vulnerable children through assessments, referrals, intervention and collaboration with relevant authorities.', 'childprotection@fosterhomes.co.za', '0111234570', '2026-12-23 10:30:39'),
+(5, 'Family Support and Counselling', 'Offers counselling, guidance and emotional support to foster families, adoptive parents and children throughout their care journey.', 'familysupport@fosterhomes.co.za', '0111234571', '2026-12-23 10:30:39'),
+(6, 'Post-Adoption Support', 'Provides ongoing guidance and support to adoptive families to help children and parents adjust and build healthy family relationships.', 'support@fosterhomes.co.za', '0111234572', '2026-12-23 10:30:39'),
+(7, 'Foster Parent Training', 'Provides educational resources and preparation sessions to help prospective foster parents understand their responsibilities and the needs of children in care.', 'training@fosterhomes.co.za', '0111234573', '2026-12-23 10:30:39'),
+(8, 'Family Reunification Services', 'Supports safe family reunification by helping children and their families work towards rebuilding relationships where reunification is appropriate.', 'reunification@fosterhomes.co.za', '0111234574', '2026-12-23 10:30:39');
 
 -- --------------------------------------------------------
 
@@ -315,8 +286,9 @@ CREATE TABLE `social_workers` (
 --
 
 INSERT INTO `social_workers` (`social_worker_id`, `user_id`, `s_registration_number`, `s_organisation_name`, `s_office_location`, `s_specialisation`) VALUES
-(1, 3, 'SACSSP-2021-00456', 'Hope Family Services', 'Johannesburg, Gauteng', 'Child Adoption and Foster Care'),
-(2, 4, 'SACSSP-2022-00781', 'Family Support Network', 'Pretoria, Gauteng', 'Family Counselling and Child Welfare');
+(9, 24, 'SACSSP-2020-00145', 'Department of Social Development', 'Johannesburg, Gauteng', 'Child Protection and Foster Care'),
+(10, 25, 'SACSSP-2021-00236', 'Child Welfare South Africa', 'Pretoria, Gauteng', 'Adoption and Family Support'),
+(11, 26, 'SACSSP-2019-00378', 'National Child Protection Organisation', 'Polokwane, Limpopo', 'Child Counselling and Family Reunification');
 
 -- --------------------------------------------------------
 
@@ -341,19 +313,11 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`user_id`, `u_full_name`, `u_BirthID`, `u_email`, `u_password_hash`, `u_phone`, `u_role`, `u_is_active`, `u_created_at`) VALUES
-(3, 'Sipho Dlamini', '8205205300089', 'sipho.dlamini@example.com', '$2b$10$ExampleHash003', '0734567890', 'social_worker', 1, '2026-09-19 13:13:09'),
-(4, 'Lerato Maseko', '8807154200082', 'lerato.maseko@example.com', '$2b$10$ExampleHash004', '0745678901', 'social_worker', 1, '2026-09-19 13:13:09'),
-(11, 'thabiso', '1111111111111', 'thabisothindisa1@gmail.com', '$2a$12$AjIFo1rWNP9z64SreBTCIOoVA15K1ox4wE5/QHY73pvUc4Awmkb1K', '0766547791', 'admin', 1, '2026-09-19 14:47:16'),
-(12, '3', '444', 't@gmail.com', '$2a$12$lxbjHWWH6dQDkeO/nb9YA.df3u3z3kY8VT19FmmB5LLnJxWkkrZu6', NULL, 'adoptive_parent', 1, '2026-09-20 13:40:30'),
-(13, 'test', '0000000000000', 'test@gmail.com', '$2a$12$UIWG5FxIXLyhwO5eZFSaSO5NP4/ALMeMS1KfxES.KZhu.orggCwW.', NULL, 'adoptive_parent', 1, '2026-09-23 18:11:21'),
-(14, 'thabiso', '0006045560080', 'admin@gmail.com', '$2a$12$7EVRtIbgkbUyKzOY90KDJeiMWqgL/OZoJl/Qy4PD86m53vSXHCgbi', NULL, 'admin', 1, '2026-09-23 21:29:43'),
-(15, 'vincent', '123456789101', 'vin@gmail.com', '$2a$12$E8SwS4zmvOkbmBfjGwwd/eZF07cPzgTk/zKhWWqvQkq6T69FgcQSW', NULL, 'adoptive_parent', 1, '2026-09-24 18:34:44'),
-(16, 'vin', '8888888888888', 'vincet@gmail.com', '$2a$12$I/laZ6qpc5icwPJovjHDJeHhHELRgYOkvv7o7Ixo9/v6KmSKHXp3m', NULL, 'adoptive_parent', 1, '2026-09-29 16:29:14'),
-(17, 'Thandiwe Mokoena', '9107245800086', 'thandiwe.mokoena@example.com', '$2b$10$ExampleHash020', '0756789012', 'social_worker', 1, '2026-10-05 16:10:51'),
-(18, 'David Mthembu', '8909185200089', 'david.mthembu@example.com', '$2b$10$ExampleHash021', '0767890123', 'social_worker', 1, '2026-10-05 16:10:51'),
-(19, 'Homes', '1234567899999', 'homes@gmail.com', '$2a$12$mzZqdt9XJeBMY6A/oA1ni.40IRNWYewxC6aFZAn5H4cU/6mRPzFGi', NULL, 'admin', 1, '2026-10-07 08:26:36'),
-(20, 'phelma', '1234567894444', 'phelma@gmail.com', '$2a$12$jx.zKnXqrRwviekmuczZx.n/sSxsiFKPGQZ13mDQ65er9E1snubeq', NULL, 'adoptive_parent', 1, '2026-10-07 21:16:00'),
-(21, 'Thabo Mokoena', '9001015800081', 'thabo.mokoena@example.com', 'TEST_HASH_001', '0821234567', 'social_worker', 1, '2026-10-13 08:59:49');
+(23, 'Thabiso', 'Thindisa', 'homes@gmail.com', '$2a$12$tUvNYD//ENfhha/bBpuUfuJ/6KRP9Q6tw3.lOkyK.qC43ZXQEJp/a', '0865134972', 'admin', 1, '2026-12-23 10:17:27'),
+(24, 'John Mokoena', '9203255800087', 'john.mokoena@gmail.com', '$2a$12$HJ5XQdgip4YbkuvB7P17CucErynL8bX5kJFLQC2ysKOebtP9CYol6', '0784567890', 'social_worker', 1, '2026-12-23 10:22:01'),
+(25, 'Mary Nkosi', '9807125800088', 'mary.nkosi@gmail.com', '$2a$12$9ihvfIOufe03jtnUdf7bRO9ltw4.2/lDNmZ//KH4LlG1vndJTI5gu', '0795678901', 'social_worker', 1, '2026-12-23 10:23:27'),
+(26, 'Peter Molefe', '8904205800089', 'peter.molefe@gmail.com', '$2a$12$9RW3lRC.MloPBlofIyPIMOcWKha8d.nwoFZbBxCFw.6oO4mTy5CVC', '0712345678', 'social_worker', 1, '2026-12-23 10:24:26'),
+(27, 'Thabiso Admin', '0006044430040', 'thabisohome@gmail.com', '$2a$12$ux51Q1hPz0whYsBm93fwRefigq7ZMs4Yo815a6T2dDD2CLHsj3/6K', NULL, 'adoptive_parent', 1, '2026-12-23 11:11:29');
 
 --
 -- Indexes for dumped tables
@@ -479,13 +443,13 @@ ALTER TABLE `adoption_matches`
 -- AUTO_INCREMENT for table `adoption_programs`
 --
 ALTER TABLE `adoption_programs`
-  MODIFY `program_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
+  MODIFY `program_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
 
 --
 -- AUTO_INCREMENT for table `applicants`
 --
 ALTER TABLE `applicants`
-  MODIFY `applicant_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `applicant_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `application_documents`
@@ -497,7 +461,7 @@ ALTER TABLE `application_documents`
 -- AUTO_INCREMENT for table `children`
 --
 ALTER TABLE `children`
-  MODIFY `child_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `child_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `enquiries`
@@ -515,7 +479,7 @@ ALTER TABLE `fosterhomes`
 -- AUTO_INCREMENT for table `gallery`
 --
 ALTER TABLE `gallery`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `homes`
@@ -533,19 +497,19 @@ ALTER TABLE `ourstories`
 -- AUTO_INCREMENT for table `services`
 --
 ALTER TABLE `services`
-  MODIFY `service_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `service_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `social_workers`
 --
 ALTER TABLE `social_workers`
-  MODIFY `social_worker_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `social_worker_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
 -- Constraints for dumped tables

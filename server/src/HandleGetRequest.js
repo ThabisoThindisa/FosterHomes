@@ -29,7 +29,7 @@ export default function handleGetRequests(app, pool, requireAuth, publicUser) {
   app.get('/api/getApplicant', requireAuth, async function (req, res) {
     try {
       const [rows] = await pool.query(
-        `SELECT s_marital_status, s_occupation, s_address, s_adoption_preferences
+        `SELECT applicant_id, s_marital_status, s_occupation, s_address, s_adoption_preferences
          FROM applicants
          WHERE user_id = ?
          LIMIT 1`,
@@ -76,10 +76,16 @@ export default function handleGetRequests(app, pool, requireAuth, publicUser) {
   app.get('/api/getFosterHomes', async function (_req, res) {
     try {
       const [rows] = await pool.query(
-        'SELECT * FROM fosterhomes ORDER BY foster_home_id DESC;'
+        `SELECT foster_home_id, user_id, fh_name, fh_address,
+                fh_contact_number, fh_email, fh_capacity,
+                fh_available_spaces, fh_status, fh_created_at
+         FROM fosterhomes
+         WHERE fh_status = 'approved'
+           AND fh_available_spaces > 0
+         ORDER BY foster_home_id DESC`
       );
 
-      res.json(rows);
+      res.json({ data: rows });
     } catch (error) {
       res.status(500).json({ error: 'Failed to retrieve Foster-homes!' });
     }

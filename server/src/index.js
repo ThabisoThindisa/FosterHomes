@@ -3,13 +3,13 @@ import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import jwt from 'jsonwebtoken';
-import mysql from 'mysql2/promise';
 import fs from 'node:fs/promises';
 import handleGetRequests from './HandleGetRequest.js';
 import HandleDeleteRequests from './HandleDeleteRequests.js'
 import HandleAdd from './HandleAdd.js'
 import { uploadDir } from './FileUploading.js';
 import registerUserAuthorization, { publicUser } from './userAuthorization.js';
+import { initializeDatabase } from './database.js';
 
 
 const app = express();
@@ -17,15 +17,7 @@ const port = Number(process.env.PORT || 4000);
 const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
 const jwtSecret = process.env.JWT_SECRET || 'development-secret-change-me';
 
-const pool = mysql.createPool({
-  host: process.env.DB_HOST || '127.0.0.1',
-  port: Number(process.env.DB_PORT || 3306),
-  database: process.env.DB_NAME || 'adoption_portal',
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  waitForConnections: true,
-  connectionLimit: 10
-});
+const pool = await initializeDatabase();
 
 app.use(cors({ origin: clientOrigin, credentials: true }));
 app.use(express.json());

@@ -16,6 +16,9 @@ const [showHomes, setHomes] = useState([]);
 const [applicantId, setApplicantId] = useState(null)
 const [message, setMessage] = useState('');
 const [Display_allPrograms, setAllPrograms] = useState([])
+const [loadingWorkers, setLoadingWorkers] = useState(true)
+const [loadingPrograms, setLoadingPrograms] = useState(true)
+const [loadingHomes, setLoadingHomes] = useState(true)
   
 //Create a application
 const [Application, setApplication] = useState({
@@ -33,9 +36,13 @@ useEffect(() => {
   const getAllSocialWorkers = async () => {
     try {
       const Workers_List = await HandleGetList('/getWorkers');
-      setShowWorkers(Workers_List);
+    setShowWorkers(Array.isArray(Workers_List) ? Workers_List : []);
     } catch (fetchError) {
       console.error(fetchError.message);
+    setShowWorkers([]);
+    setMessage(fetchError.message);
+    } finally {
+      setLoadingWorkers(false);
     }
   };
 
@@ -46,9 +53,12 @@ useEffect(() => {
       const fetchPrograms = async () => {
           try {
               const programsList = await HandleGetList('/getPrograms');
-              setAllPrograms(programsList);
+              setAllPrograms(Array.isArray(programsList) ? programsList : []);
           } catch (fetchError) {
               setMessage(fetchError.message);
+              setAllPrograms([]);
+          } finally {
+              setLoadingPrograms(false);
           }
       };
       fetchPrograms();
@@ -60,9 +70,11 @@ useEffect(() => {
       const getApplicant = async () => {
           try {
               const applicant = await HandleGetList('/getApplicant');
-              setApplicantId(applicant.applicant_id);
+              const applicantRecord = Array.isArray(applicant) ? applicant[0] : applicant;
+              setApplicantId(applicantRecord?.applicant_id ?? null);
           } catch (fetchError) {
               setMessage(fetchError.message);
+              setApplicantId(null);
           }
       };
       getApplicant();
@@ -73,9 +85,12 @@ useEffect(() => {
       const getHomes = async () => {
           try {
               const Homecare = await HandleGetList('/getFosterHomes');
-              setHomes(Homecare);
+              setHomes(Array.isArray(Homecare) ? Homecare : []);
           } catch (fetchError) {
               setMessage(fetchError.message);
+              setHomes([]);
+          } finally {
+              setLoadingHomes(false);
           }
       };
       getHomes();
@@ -86,6 +101,11 @@ useEffect(() => {
  async function MakeApplication(event) {
      event.preventDefault()
      setMessage('')
+
+     if (!Application.social_worker_id || !Application.program_id || !Application.foster_home_id || !Application.application_date) {
+       setMessage('Select a social worker, program, foster home, and application date.')
+       return
+     }
 
      if (!applicantId) {
        setMessage('Applicant details could not be found. Please update your account and try again.')
@@ -148,13 +168,16 @@ value={Application.social_worker_id}
   style={{width: '200px',padding: '19px',borderRadius: '11px',border: '1px solid #ccc', cursor: 'pointer'}}
 >
     <option value="">
-    Select Home
+    Select Social Worker
   </option>
   {showWorkers.map((worker) => (
-    <option key={worker.social_worker_id || worker.s_registration_number} value={worker.social_worker_id || worker.s_registration_number}>
-      {worker.worker_name + ' (' + worker.s_specialisation + ').'}
+    <option key={worker.social_worker_id} value={worker.social_worker_id}>
+      {worker.worker_name || 'Social worker'}
+      {worker.s_specialisation ? ` (${worker.s_specialisation})` : ''}
     </option>
   ))}
+  {loadingWorkers && <option value="" disabled>Loading social workers...</option>}
+  {!loadingWorkers && showWorkers.length === 0 && <option value="" disabled>No social workers available</option>}
 </select>
   </div>
  <div className={styles.fosterHomeCard}>
@@ -178,6 +201,8 @@ value={Application.program_id}
       {worker.ad_name}
     </option>
   ))}
+  {loadingPrograms && <option value="" disabled>Loading programs...</option>}
+  {!loadingPrograms && Display_allPrograms.length === 0 && <option value="" disabled>No programs available</option>}
 </select>
   </div>
 
@@ -197,9 +222,12 @@ value={Application.program_id}
   </option>
   {showHomes.map((home) => (
     <option key={home.foster_home_id} value={home.foster_home_id}>
-      {home.fh_name}
+      {home.fh_name || 'Foster home'}
+      {home.fh_available_spaces != null ? ` (${home.fh_available_spaces} spaces)` : ''}
     </option>
   ))}
+  {loadingHomes && <option value="" disabled>Loading foster homes...</option>}
+  {!loadingHomes && showHomes.length === 0 && <option value="" disabled>No approved homes with available spaces</option>}
 </select>
   </div>
 
@@ -217,6 +245,7 @@ value={Application.program_id}
               onChange={(e) => setApplication((current) => ({ ...current, application_date: e.target.value }))}
                  type="date"
                  id="ChildDOB"
+                 min={new Date().toISOString().split('T')[0]}
                 style={{width: '200px',padding: '19px',borderRadius: '11px',border: '1px solid #ccc'}} 
                />
              </div>
@@ -238,6 +267,7 @@ value={Application.program_id}
           style={{width: '100%',maxWidth: '420px', height: '170px', padding: '12px', borderRadius: '11px', border: '1px solid #ccc', resize: 'vertical'}}
         />
   </div>
+  {message && <p role="alert" style={{width: '100%', margin: '8px 0', color: message.includes('successfully') ? '#176b3a' : '#a12622'}}>{message}</p>}
   <button type="submit" className="pressBtn">Enter</button>
 </form>   
  {/*------------------end appointments-----------------  */}           
